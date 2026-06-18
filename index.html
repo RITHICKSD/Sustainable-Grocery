@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoRefill - Zero-Waste & Sustainable Home Grocery Store</title>
+  <meta name="description" content="A minimalist, clean, and green-focused e-commerce concept focusing on bulk purchase flows, interactive waste-reduction calculators, and sustainable living.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Leaflet Map CSS/JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Chart.js from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==========================================================================
+       GLOBAL HEADER (Visible on public pages)
+       ========================================================================== -->
+  <header class="global-header">
+    <div class="container">
+      <!-- Logo -->
+      <a href="#" class="logo" data-view-target="home1">
+        <div class="logo-icon">🌿</div>
+        <span>EcoRefill</span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <nav class="nav-menu">
+        <div class="nav-item">
+          <a class="nav-link">Home <span class="nav-arrow">▼</span></a>
+          <div class="dropdown-menu">
+            <div class="dropdown-item" data-view-target="home1">Home 1 <span>➔</span></div>
+            <div class="dropdown-item" data-view-target="home2">Home 2 <span>➔</span></div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" data-view-target="about">About</a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" data-view-target="services">Services</a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" data-view-target="contact">Contact</a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link">Dashboard <span class="nav-arrow">▼</span></a>
+          <div class="dropdown-menu">
+            <div class="dropdown-item" data-view-target="user-dashboard">User Dashboard <span>➔</span></div>
+            <div class="dropdown-item" data-view-target="admin-dashboard">Admin Dashboard <span>➔</span></div>
+          </div>
+        </div>
+        <div class="nav-mobile-actions">
+          <div class="nav-mobile-toggles">
+            <button class="theme-toggle" aria-label="Toggle Theme">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.22.6-.4.92-.54A9 9 0 0 0 12 3z"/>
+              </svg>
+            </button>
+            <button class="dir-toggle" aria-label="Toggle Direction">LTR</button>
+          </div>
+          <a href="login.html" class="btn btn-primary btn-block">Login</a>
+        </div>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.22.6-.4.92-.54A9 9 0 0 0 12 3z"/>
+          </svg>
+        </button>
+
+        <!-- LTR/RTL Toggle -->
+        <button class="dir-toggle" aria-label="Toggle Direction">LTR</button>
+
+        <!-- Login Button -->
+        <a href="login.html" id="login-btn" class="btn btn-primary">Login</a>
+      </div>
+
+      <!-- Hamburger Toggle (Mobile) -->
+      <button class="hamburger" aria-label="Menu Toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ==========================================================================
+       PUBLIC PAGES CONTAINER
+       ========================================================================== -->
+  <div class="public-page">
+    <main class="public-content">
+
+      <!-- ==========================================
+           VIEW: HOME 1 (Default Landing Page)
+           ========================================== -->
+      <div id="view-home1" class="spa-view active">
+        
+        <!-- Section 1: Hero Banner -->
+        <section class="hero-1 section-padding">
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <span class="hero-tag">🌱 Zero-Waste Grocery Refills</span>
+              <h1>Pure Groceries.<br>Zero Packaging Waste.</h1>
+              <p>We deliver organic bulk dry items, household soaps, and fresh local produce in sanitized, returnable delivery bins. Bring your own containers or let us manage the circular cycle.</p>
+              <div class="hero-actions-group">
+                <button class="btn btn-primary" data-view-target="services">Explore Refill Flow</button>
+                <button class="btn btn-outline" data-view-target="user-dashboard">Try Calculator</button>
+              </div>
+            </div>
+            <div class="hero-highlights-card" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.15); padding: 40px; border-radius: var(--border-radius-lg); box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+              <h3 style="color: white; margin-bottom: 20px; border-bottom: 2px solid var(--accent); padding-bottom: 10px; font-family: var(--font-heading); font-size: 1.5rem;">Why Choose EcoRefill?</h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 16px; text-align: left;">
+                <li style="display: flex; gap: 12px; align-items: center;">
+                  <div style="width: 38px; height: 38px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #8be8a7;"><path d="M6 18V9a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 3h6"/><path d="M12 3v6"/></svg>
+                  </div>
+                  <div>
+                    <strong style="display:block; color: white;">Returnable Containers</strong>
+                    <span style="font-size: 0.85rem; color: rgba(255,255,255,0.75);">Free jar sanitization and swaps.</span>
+                  </div>
+                </li>
+                <li style="display: flex; gap: 12px; align-items: center;">
+                  <div style="width: 38px; height: 38px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #8be8a7;"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                  </div>
+                  <div>
+                    <strong style="display:block; color: white;">Zero-Emissions Transit</strong>
+                    <span style="font-size: 0.85rem; color: rgba(255,255,255,0.75);">Electric delivery vans swap bins on porches.</span>
+                  </div>
+                </li>
+                <li style="display: flex; gap: 12px; align-items: center;">
+                  <div style="width: 38px; height: 38px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #8be8a7;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </div>
+                  <div>
+                    <strong style="display:block; color: white;">Loyalty Credits</strong>
+                    <span style="font-size: 0.85rem; color: rgba(255,255,255,0.75);">Earn points for every single jar refill.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Waste Reduction Calculator -->
+        <section class="section-padding section-bg-light">
+          <div class="container">
+            <div class="section-header">
+              <h2>Interactive Waste Calculator</h2>
+              <p>Estimate your typical weekly grocery packaging and see the massive impact you make by switching to circular refilling over a single year.</p>
+            </div>
+            
+            <div class="calc-card">
+              <div class="calc-inputs">
+                <h3 style="margin-bottom: 24px; color: var(--primary);">Weekly Purchases</h3>
+                <div class="calc-inputs-grid">
+                  <div class="calc-input-group">
+                    <label for="calc-produce">Produce Bags (Single-use)</label>
+                    <div class="calc-slider-container">
+                      <input type="range" id="calc-produce" class="calc-slider" min="0" max="25" value="6" data-factor="0.015">
+                      <span id="calc-produce-val" class="calc-value-badge">6</span>
+                    </div>
+                  </div>
+                  <div class="calc-input-group">
+                    <label for="calc-dry">Dry Foods (Pasta, Rice, Oats bags)</label>
+                    <div class="calc-slider-container">
+                      <input type="range" id="calc-dry" class="calc-slider" min="0" max="15" value="3" data-factor="0.08">
+                      <span id="calc-dry-val" class="calc-value-badge">3</span>
+                    </div>
+                  </div>
+                  <div class="calc-input-group">
+                    <label for="calc-liquids">Beverage & Milk Bottles</label>
+                    <div class="calc-slider-container">
+                      <input type="range" id="calc-liquids" class="calc-slider" min="0" max="20" value="4" data-factor="0.12">
+                      <span id="calc-liquids-val" class="calc-value-badge">4</span>
+                    </div>
+                  </div>
+                  <div class="calc-input-group">
+                    <label for="calc-soap">Household Cleaner Jugs</label>
+                    <div class="calc-slider-container">
+                      <input type="range" id="calc-soap" class="calc-slider" min="0" max="8" value="1" data-factor="0.25">
+                      <span id="calc-soap-val" class="calc-value-badge">1</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="calc-results">
+                <div>
+                  <h3 style="margin-bottom: 20px; color: var(--accent);">Your Annual Savings</h3>
+                  <div class="calc-result-stat">
+                    <div id="calc-saved-weight" class="calc-result-num">0.0</div>
+                    <div class="calc-result-label">Kilograms of Plastic Waste Diverted</div>
+                  </div>
+                  <div class="calc-result-stat">
+                    <div id="calc-co2" class="calc-result-num">0</div>
+                    <div class="calc-result-label">KG of CO₂ Emissions Prevented</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="calc-result-stat">
+                    <div id="calc-points" class="calc-result-num" style="color: #ffb703;">0</div>
+                    <div class="calc-result-label">Loyalty Points Earned (Est.)</div>
+                  </div>
+                  <button class="btn btn-primary" style="width: 100%;" data-view-target="user-dashboard">Save to Member Profile</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: How It Works -->
+        <section class="section-padding">
+          <div class="container">
+            <div class="section-header">
+              <h2>Refilling Made Simple</h2>
+              <p>Ditching packaging waste doesn't have to be complicated. We make circular logistics effortless.</p>
+            </div>
+            
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-img-wrapper">
+                  <span class="step-number">1</span>
+                  <img src="g2.jpg" alt="Choose jars">
+                </div>
+                <h3>1. Order Online</h3>
+                <p>Select your favorite dry goods, home cleaning liquids, and personal care products.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-img-wrapper">
+                  <span class="step-number">2</span>
+                  <img src="g3.jpg" alt="Smart filling">
+                </div>
+                <h3>2. We Tare & Fill</h3>
+                <p>We deduct the exact tare weight of our reusable glass jars and fill them with precision.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-img-wrapper">
+                  <span class="step-number">3</span>
+                  <img src="g4.jpg" alt="Delivered to doorstep">
+                </div>
+                <h3>3. Green Delivery</h3>
+                <p>We drop off your grocery order in zero-waste delivery bins right on your doorstep.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-img-wrapper">
+                  <span class="step-number">4</span>
+                  <img src="g5.jpg" alt="Return empty jars">
+                </div>
+                <h3>4. Return & Swap</h3>
+                <p>Leave your empty bins and glass jars on your porch for us to pick up, sanitize, and reuse.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Product Categories Grid -->
+        <section class="section-padding section-bg-light">
+          <div class="container">
+            <div class="section-header">
+              <h2>Featured Bulk Categories</h2>
+              <p>Explore our organic pantry essentials and packaging-free cleaners. All priced by volume.</p>
+            </div>
+            
+            <div class="products-grid">
+              <!-- Category 1 -->
+              <div class="product-card">
+                <div class="product-img-container">
+                  <span class="product-badge">Organic</span>
+                  <img src="g5.jpg" alt="Dry pantry grains">
+                </div>
+                <div class="product-info">
+                  <h3 class="product-title">Bulk Dry Goods</h3>
+                  <p class="product-desc">Organic oats, seeds, heritage flours, grains, and specialty coffee beans sourced from sustainable cooperatives.</p>
+                  <div class="product-footer">
+                    <span class="product-price">From $1.49 /kg</span>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" data-view-target="user-dashboard">Reorder</button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Category 2 -->
+              <div class="product-card">
+                <div class="product-img-container">
+                  <span class="product-badge">Biodegradable</span>
+                  <img src="g6.jpg" alt="Liquid refill dispensers">
+                </div>
+                <div class="product-info">
+                  <h3 class="product-title">Eco Liquid Cleaners</h3>
+                  <p class="product-desc">Plant-based, allergen-free laundry detergents, organic dish soaps, multi-surface cleaners, and castile soap bases.</p>
+                  <div class="product-footer">
+                    <span class="product-price">From $2.19 /L</span>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" data-view-target="user-dashboard">Reorder</button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Category 3 -->
+              <div class="product-card">
+                <div class="product-img-container">
+                  <span class="product-badge">Sustainable</span>
+                  <img src="g7.jpg" alt="Zero-waste accessories">
+                </div>
+                <div class="product-info">
+                  <h3 class="product-title">Personal Care</h3>
+                  <p class="product-desc">Zero-waste solid shampoo bars, bamboo toothbrushes, organic cotton facial rounds, and bulk bath salts.</p>
+                  <div class="product-footer">
+                    <span class="product-price">From $4.50 /unit</span>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" data-view-target="user-dashboard">Reorder</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5: Loyalty Member Promo -->
+        <section class="section-padding">
+          <div class="container loyalty-grid">
+            <div class="loyalty-image">
+              <img src="g8.jpg" alt="Reusable grocery bin logistics" style="box-shadow: 0 15px 35px var(--shadow);">
+            </div>
+            <div class="loyalty-content">
+              <span class="hero-tag">🌟 Member Portal Benefits</span>
+              <h2>Join the Circle.<br>Earn Zero-Waste Rewards.</h2>
+              <p>Our loyalty members receive access to unique tools to track their waste diversion metrics, manage container weights, and rent delivery bins without initial deposits.</p>
+              
+              <div class="loyalty-benefits-list">
+                <div class="loyalty-benefit-item">
+                  <div class="benefit-icon-box">⚖️</div>
+                  <div>
+                    <h4>Tare Weight Profiles</h4>
+                    <p>Save weight records of your own jars. Scan your custom barcodes at self-weigh scales instantly.</p>
+                  </div>
+                </div>
+                <div class="loyalty-benefit-item">
+                  <div class="benefit-icon-box">📦</div>
+                  <div>
+                    <h4>Smart Bin Tracking</h4>
+                    <p>Track delivery crates, scheduled pick-up slots, and deposit returns in your personal dashboard.</p>
+                  </div>
+                </div>
+                <div class="loyalty-benefit-item">
+                  <div class="benefit-icon-box">📈</div>
+                  <div>
+                    <h4>Aesthetic Savings Metrics</h4>
+                    <p>Access high-fidelity data visualizations displaying your carbon offsets and plastic weight saved.</p>
+                  </div>
+                </div>
+              </div>
+              <a href="register.html" class="btn btn-primary">Register Loyalty Profile</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Testimonials / Champions Reviews -->
+        <section class="section-padding section-bg-light">
+          <div class="container">
+            <div class="section-header">
+              <h2>Eco Champions Feedback</h2>
+              <p>Hear from real members who have eliminated single-use packaging from their household kitchens.</p>
+            </div>
+            
+            <div class="reviews-grid">
+              <div class="review-card">
+                <p class="review-text">"Switching to EcoRefill has slashed my kitchen waste by 90%. I haven't bought a plastic milk carton or rice bag in six months. The delivery bin service makes returns a breeze!"</p>
+                <div class="review-profile">
+                  <img src="g13.jpg" alt="Sarah Miller" class="review-avatar">
+                  <div>
+                    <div class="review-name">Sarah Miller</div>
+                    <div class="review-saving-tag">Saved 32.4 kg Plastic</div>
+                  </div>
+                </div>
+              </div>
+              <div class="review-card">
+                <p class="review-text">"Managing tare weights for my glass mason jars was once a hassle. Now, with the custom printed barcodes and the online profile dashboard, I just weigh, tap, and scan."</p>
+                <div class="review-profile">
+                  <img src="g14.jpg" alt="James Carter" class="review-avatar">
+                  <div>
+                    <div class="review-name">James Carter</div>
+                    <div class="review-saving-tag">Saved 24.8 kg Plastic</div>
+                  </div>
+                </div>
+              </div>
+              <div class="review-card">
+                <p class="review-text">"As a restaurant manager, sourcing bulk items without generating commercial packaging garbage was impossible. EcoRefill's corporate bins saved my business's footprint."</p>
+                <div class="review-profile">
+                  <img src="g15.jpg" alt="Elena Rodriguez" class="review-avatar">
+                  <div>
+                    <div class="review-name">Elena Rodriguez</div>
+                    <div class="review-saving-tag">Saved 145.0 kg Plastic</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- ==========================================
+           VIEW: HOME 2 (Circular/Store Focus)
+           ========================================== -->
+      <div id="view-home2" class="spa-view">
+        
+        <!-- Section 1: Hero Banner 2 (Redesigned Centered Layout) -->
+        <section class="hero-2 section-padding">
+          <div class="container hero-2-centered-content">
+            <span class="hero-tag" style="background-color: var(--accent); color: white; margin-bottom: 20px;">🚛 Zero-Emissions Delivery</span>
+            <h1>The Circular Grocery Network</h1>
+            <p style="max-width: 750px; margin: 0 auto 40px auto; font-size: 1.25rem;">
+              Get fresh produce, organic bulk grains, and locally crafted cleaners delivered in sanitized, swappable bins. Deduct tares automatically and run a zero-waste home.
+            </p>
+            <div class="hero-actions-group">
+              <button class="btn btn-primary" data-view-target="services">Explore Refill Services</button>
+              <button class="btn btn-outline" data-view-target="contact" style="color: white; border-color: white;">Inquire for Business</button>
+            </div>
+
+            <!-- Integrated Impact Stats Strip inside Hero -->
+            <div class="hero-impact-strip">
+              <div>
+                <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #8be8a7;"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                </div>
+                <div style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: #8be8a7;">14.8 Tons</div>
+                <div style="font-size: 0.9rem; opacity: 0.8;">Plastic Waste Saved</div>
+              </div>
+              <div class="hero-impact-middle">
+                <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #8be8a7;"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                </div>
+                <div style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: #8be8a7;">3,892 Bins</div>
+                <div style="font-size: 0.9rem; opacity: 0.8;">Active Swappable Crates</div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #8be8a7;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <div style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 800; color: #8be8a7;">88.2k kg</div>
+                <div style="font-size: 0.9rem; opacity: 0.8;">CO₂ Prevented</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Store Locator Map Simulation -->
+        <section class="section-padding">
+          <div class="container">
+            <div class="section-header">
+              <h2>Visit Our Physical Dispensaries</h2>
+              <p>Find self-service smart scales, liquid refill stations, and jar collection centers closest to you.</p>
+            </div>
+            
+            <div class="map-container">
+              <div class="locator-sidebar">
+                <div class="locator-card active">
+                  <h4>EcoRefill Downtown</h4>
+                  <p>142 Pine Street, Metro District</p>
+                  <p><strong>Open:</strong> 8:00 AM - 8:00 PM</p>
+                </div>
+                <div class="locator-card">
+                  <h4>Northside Bulk Emporium</h4>
+                  <p>789 Oak Boulevard, Northside</p>
+                  <p><strong>Open:</strong> 9:00 AM - 7:00 PM</p>
+                </div>
+                <div class="locator-card">
+                  <h4>West End Green Market</h4>
+                  <p>23 Orchard Ave, West End</p>
+                  <p><strong>Open:</strong> 8:00 AM - 9:00 PM</p>
+                </div>
+              </div>
+              <div class="map-viewport" id="leaflet-map" style="height: 100%; min-height: 450px; border-radius: var(--border-radius-md); overflow: hidden; border: 1px solid var(--border); position: relative; z-index: 1;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Educational Blog Grid -->
+        <section class="section-padding section-bg-light">
+          <div class="container">
+            <div class="section-header">
+              <h2>Sustainable Living Resources</h2>
+              <p>Learn hacks, DIY clean kitchen recipes, and compost basics from zero-waste educators.</p>
+            </div>
+            
+            <div class="blog-grid">
+              <!-- Blog 1 -->
+              <div class="blog-card">
+                <div class="blog-img-wrapper">
+                  <img src="g10.jpg" alt="Taring glass jars on scales">
+                </div>
+                <div class="blog-info">
+                  <div>
+                    <span class="blog-meta">Guides • 5 min read</span>
+                    <h3 class="blog-title">How to Tare & Print Jar Barcodes Like a Pro</h3>
+                  </div>
+                  <a href="#" class="blog-readmore">Read Article <span>➔</span></a>
+                </div>
+              </div>
+              
+              <!-- Blog 2 -->
+              <div class="blog-card">
+                <div class="blog-img-wrapper">
+                  <img src="g11.jpg" alt="Zero waste kitchen counters">
+                </div>
+                <div class="blog-info">
+                  <div>
+                    <span class="blog-meta">Lifestyle • 8 min read</span>
+                    <h3 class="blog-title">5 Plastic-Free Food Storage Hacks</h3>
+                  </div>
+                  <a href="#" class="blog-readmore">Read Article <span>➔</span></a>
+                </div>
+              </div>
+              
+              <!-- Blog 3 -->
+              <div class="blog-card">
+                <div class="blog-img-wrapper">
+                  <img src="g12.jpg" alt="DIY soap casting">
+                </div>
+                <div class="blog-info">
+                  <div>
+                    <span class="blog-meta">DIY Recipes • 10 min read</span>
+                    <h3 class="blog-title">Making Natural Liquid Dish Soap at Home</h3>
+                  </div>
+                  <a href="#" class="blog-readmore">Read Article <span>➔</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Hot Bulk Deals -->
+        <section class="section-padding">
+          <div class="container">
+            <div class="section-header">
+              <h2>Hot Bulk Bargains</h2>
+              <p>Special discounts on high-demand dry staples this week. Fill up your pantry for less.</p>
+            </div>
+            
+            <div class="deals-grid">
+              <!-- Deal 1 -->
+              <div class="deal-card">
+                <span class="deal-tag">25% OFF</span>
+                <img src="g5.jpg" alt="Organic rolled oats" class="deal-img">
+                <h3>Organic Rolled Oats</h3>
+                <div class="deal-price">$1.12 /kg <span>$1.49</span></div>
+                <button class="btn btn-outline" style="width:100%;" data-view-target="user-dashboard">Quick Add</button>
+              </div>
+              
+              <!-- Deal 2 -->
+              <div class="deal-card">
+                <span class="deal-tag">15% OFF</span>
+                <img src="g6.jpg" alt="Organic coffee beans" class="deal-img">
+                <h3>French Roast Coffee</h3>
+                <div class="deal-price">$9.35 /kg <span>$11.00</span></div>
+                <button class="btn btn-outline" style="width:100%;" data-view-target="user-dashboard">Quick Add</button>
+              </div>
+              
+              <!-- Deal 3 -->
+              <div class="deal-card">
+                <span class="deal-tag">30% OFF</span>
+                <img src="g7.jpg" alt="Castile liquid soap refills" class="deal-img">
+                <h3>Unscented Castile Soap</h3>
+                <div class="deal-price">$3.15 /L <span>$4.50</span></div>
+                <button class="btn btn-outline" style="width:100%;" data-view-target="user-dashboard">Quick Add</button>
+              </div>
+              
+              <!-- Deal 4 -->
+              <div class="deal-card">
+                <span class="deal-tag">20% OFF</span>
+                <img src="g1.jpg" alt="Basmati white rice" class="deal-img">
+                <h3>White Basmati Rice</h3>
+                <div class="deal-price">$1.99 /kg <span>$2.49</span></div>
+                <button class="btn btn-outline" style="width:100%;" data-view-target="user-dashboard">Quick Add</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5: Eco Community Impact Analytics -->
+        <section class="section-padding section-bg-dark">
+          <div class="container">
+            <div class="section-header">
+              <h2>Community Waste Reduction Tracker</h2>
+              <p>Live metrics from our integrated checkout logs showing total single-use packaging avoided.</p>
+            </div>
+            
+            <div class="analytics-preview-grid">
+              <div class="analytics-card">
+                <div class="analytics-icon" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: center;">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                </div>
+                <div class="analytics-number">14.8</div>
+                <div class="analytics-label">Tons of Plastic Diverted</div>
+              </div>
+              <div class="analytics-card">
+                <div class="analytics-icon" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: center;">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                </div>
+                <div class="analytics-number">3,892</div>
+                <div class="analytics-label">Active Reusable Delivery Bins</div>
+              </div>
+              <div class="analytics-card">
+                <div class="analytics-icon" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: center;">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <div class="analytics-number">88,290</div>
+                <div class="analytics-label">CO2 Kilograms Saved</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: FAQ Accordion -->
+        <section class="section-padding">
+          <div class="container">
+            <div class="section-header">
+              <h2>Frequently Asked Questions</h2>
+              <p>Everything you need to know about tare weights, return logistics, and product safety.</p>
+            </div>
+            
+            <div class="faq-list">
+              <div class="faq-item">
+                <div class="faq-question">
+                  <span>What is a tare weight and how does it protect my wallet?</span>
+                  <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                  A tare weight is the empty weight of your glass jar or container. Deducting the tare weight ensures you only pay for the precise weight of the bulk food inside, never for the container itself.
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <span>How are your reusable delivery bins cleaned and sanitized?</span>
+                  <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                  All returned glass jars and delivery bins are sanitized in commercial dishwasher tunnels at 82°C (180°F) using plant-based food-safe sanitizers to guarantee complete cleanliness.
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">
+                  <span>Can I use my own cotton bags for dry beans or grains?</span>
+                  <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                  Absolutely! You can register the tare weights of your fabric produce bags, jar collections, or metal tins in your loyalty dashboard and assign custom printable labels to them.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- ==========================================
+           VIEW: ABOUT
+           ========================================== -->
+      <div id="view-about" class="spa-view">
+        
+        <!-- About Hero Section -->
+        <section class="about-hero hero-section section-padding">
+          <div class="container">
+            <div class="hero-content-centered">
+              <span class="hero-tag">🌱 Reimagining Grocery</span>
+              <h1>Our Story & Mission</h1>
+              <p>We are a team of environmentalists, engineers, and local food champions building the future of zero-waste grocery systems.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mission Statement (Redesigned Split Column Pillars Layout) -->
+        <section class="section-padding section-bg-light">
+          <div class="container split-columns-grid">
+            <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: var(--border-radius-lg); box-shadow: 0 10px 30px var(--shadow);">
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 12px;">Core Philosophy</span>
+              <h3 style="font-family: var(--font-heading); font-size: 2rem; color: var(--primary); margin-bottom: 20px; line-height: 1.35;">"Packaging should not outlive the food it protects."</h3>
+              <p style="color: var(--text-muted); line-height: 1.6;">By auditing tares, establishing local loops, and sanitizing containers at scale, we eliminate single-use wrappers directly from the supply chain before it reaches your pantry.</p>
+            </div>
+            
+            <div>
+              <h3 style="font-family: var(--font-heading); font-size: 2rem; color: var(--primary); margin-bottom: 24px;">Our Three Zero-Waste Commitments</h3>
+              <div style="display: flex; flex-direction: column; gap: 24px;">
+                <div style="display: flex; gap: 16px;">
+                  <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div>
+                    <h4 style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--primary); margin-bottom: 4px;">100% Circular Containers</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Every bottle, jar, and bag is thoroughly washed, sanitized at 82°C, and put back into circulation.</p>
+                  </div>
+                </div>
+                
+                <div style="display: flex; gap: 16px;">
+                  <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div>
+                    <h4 style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--primary); margin-bottom: 4px;">Zero Emissions Logistics</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">We batch delivery routes using fully electric vans, avoiding plastic-wrapped boxes and shipping hubs.</p>
+                  </div>
+                </div>
+                
+                <div style="display: flex; gap: 16px;">
+                  <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div>
+                    <h4 style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--primary); margin-bottom: 4px;">Direct Organic Sourcing</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">We buy straight from local farms and mills in bulk bags, keeping packaging completely out of the supply chain.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="section-padding section-bg-light">
+          <div class="container">
+            <div class="section-header">
+              <h2>Our Journey So Far</h2>
+              <p>How we grew from a neighborhood jar pickup station to a tech-enabled sustainable network.</p>
+            </div>
+            
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-year">2024</div>
+                  <h4>The Backyard Refill Shed</h4>
+                  <p>Started in a garage in Portland with 12 basic bulk grain dispensers and a hand-made scale, servicing 50 local families.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-year">2025</div>
+                  <h4>Dispensary Scale Rollout</h4>
+                  <p>Inaugurated our first brick-and-mortar storefront equipped with digital weight logs and custom printed QR barcodes for jars.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                  <div class="timeline-year">2026</div>
+                  <h4>Circular Deliveries & Dashboards</h4>
+                  <p>Launched a fleet of electric delivery vans and reusable bin tracking dashboards for members to swap jars on their porches.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sourced Emission reductions (simulated chart) -->
+        <section class="section-padding">
+          <div class="container carbon-visual">
+            <div class="carbon-details">
+              <h3>Proven Carbon Footprint Offsets</h3>
+              <p>By eliminating virgin plastic production and heavy cardboard shipping packs, our supply chain generates significantly fewer scope 3 emissions compared to supermarkets.</p>
+              
+              <div class="bar-simulation-list">
+                <div class="sim-bar-item">
+                  <div class="sim-bar-labels">
+                    <span>EcoRefill Circular Network</span>
+                    <span>1.2 kg CO₂e / item</span>
+                  </div>
+                  <div class="sim-bar-track">
+                    <div class="sim-bar-fill" style="width: 25%; background-color: var(--accent);"></div>
+                  </div>
+                </div>
+                <div class="sim-bar-item">
+                  <div class="sim-bar-labels">
+                    <span>Standard Organic Store (Pre-packed)</span>
+                    <span>3.8 kg CO₂e / item</span>
+                  </div>
+                  <div class="sim-bar-track">
+                    <div class="sim-bar-fill" style="width: 78%; background-color: var(--status-warning);"></div>
+                  </div>
+                </div>
+                <div class="sim-bar-item">
+                  <div class="sim-bar-labels">
+                    <span>Traditional Supermarket Logistics</span>
+                    <span>5.4 kg CO₂e / item</span>
+                  </div>
+                  <div class="sim-bar-track">
+                    <div class="sim-bar-fill" style="width: 100%; background-color: var(--status-danger);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carbon-image">
+              <img src="g17.jpg" alt="Carbon tracking illustration">
+            </div>
+          </div>
+        </section>
+
+        <!-- New About Section 5: Team & Advisory Board -->
+        <section class="section-padding">
+          <div class="container">
+            <div class="section-header">
+              <h2>Our Eco Leadership</h2>
+              <p>The specialists behind our scale systems, food-safety auditing, and circular delivery networks.</p>
+            </div>
+            
+            <div class="team-leadership-grid">
+              <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--border-radius-md); overflow: hidden; box-shadow: 0 4px 15px var(--shadow);">
+                <img src="f1.avif" alt="Claire Vance" style="width: 100%; height: 250px; object-fit: cover; border-radius: 0;">
+                <div style="padding: 24px;">
+                  <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 4px;">Claire Vance</h4>
+                  <span style="font-size: 0.85rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 12px;">Chief Scale Architect</span>
+                  <p style="font-size: 0.9rem; color: var(--text-muted);">Designed our digital tare-sensor scales and automated QR sticker logging platform.</p>
+                </div>
+              </div>
+              
+              <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--border-radius-md); overflow: hidden; box-shadow: 0 4px 15px var(--shadow);">
+                <img src="male1.avif" alt="Marcus Brody" style="width: 100%; height: 250px; object-fit: cover; border-radius: 0;">
+                <div style="padding: 24px;">
+                  <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 4px;">Dr. Marcus Brody</h4>
+                  <span style="font-size: 0.85rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 12px;">Food Safety Inspector</span>
+                  <p style="font-size: 0.9rem; color: var(--text-muted);">Oversees container washing audits, chemical-free sanitization loops, and health compliance.</p>
+                </div>
+              </div>
+              
+              <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--border-radius-md); overflow: hidden; box-shadow: 0 4px 15px var(--shadow);">
+                <img src="male2.avif" alt="Sonia Kincaid" style="width: 100%; height: 250px; object-fit: cover; border-radius: 0;">
+                <div style="padding: 24px;">
+                  <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 4px;">Sonia Kincaid</h4>
+                  <span style="font-size: 0.85rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 12px;">Director of Logistics</span>
+                  <p style="font-size: 0.9rem; color: var(--text-muted);">Coordinates our electric delivery routes, bin pick-ups, and regional farm hub pickups.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- New About Section 6: Certifications & Impact Partnerships -->
+        <section class="section-padding section-bg-light">
+          <div class="container">
+            <div class="section-header">
+              <h2>Certified Zero-Waste Partners</h2>
+              <p>We work alongside environmental watchdogs to verify our circular operations and scale impact.</p>
+            </div>
+            
+            <div class="partners-grid">
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 30px; border-radius: var(--border-radius-md); display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="color: var(--accent);"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--primary); margin: 0;">1% For the Planet</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">We donate 1% of all bulk reorder sales to local marine conservation groups.</p>
+              </div>
+              
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 30px; border-radius: var(--border-radius-md); display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="color: var(--accent);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--primary); margin: 0;">Certified B-Corp</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Verified social and environmental performance standards for supply logistics.</p>
+              </div>
+              
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 30px; border-radius: var(--border-radius-md); display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="color: var(--accent);"><path d="M12 2v20"/><path d="M12 12c-2-2.67-4-2.67-6 0a6 6 0 0 0 6 6"/><path d="M12 8c2-2.67 4-2.67 6 0a6 6 0 0 1-6 6"/></svg>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--primary); margin: 0;">USDA Organic</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">95%+ of dry products and produce are certified organic, free of toxic pesticides.</p>
+              </div>
+              
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 30px; border-radius: var(--border-radius-md); display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="color: var(--accent);"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--primary); margin: 0;">Zero Waste Alliance</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Operating audit procedures compliant with zero-landfill industry certifications.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Press & Media Mentions Showcase -->
+        <section class="section-padding">
+          <div class="container">
+            <div class="section-header">
+              <h2>EcoRefill in the News</h2>
+              <p>How leading environmental journals and city news outlets cover our tech-enabled circular operations.</p>
+            </div>
+            
+            <div class="press-grid">
+              <!-- Press Card 1 -->
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 32px; border-radius: var(--border-radius-md); box-shadow: 0 4px 15px var(--shadow); display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 12px;">EcoWatch Journal</span>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--primary); margin-bottom: 12px; line-height: 1.4;">"EcoRefill is proving that organic grocery delivery can be 100% packaging-free."</h4>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; display: flex; justify-content: space-between;">
+                  <span>Published May 2026</span>
+                  <a href="#" style="color: var(--accent); font-weight: 700; text-decoration: none;">Read Review ➔</a>
+                </div>
+              </div>
+
+              <!-- Press Card 2 -->
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 32px; border-radius: var(--border-radius-md); box-shadow: 0 4px 15px var(--shadow); display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 12px;">Portland Chronicle</span>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--primary); margin-bottom: 12px; line-height: 1.4;">"Replacing traditional shipping trash with smart delivery bins is a local logistics triumph."</h4>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; display: flex; justify-content: space-between;">
+                  <span>Published March 2026</span>
+                  <a href="#" style="color: var(--accent); font-weight: 700; text-decoration: none;">Read Review ➔</a>
+                </div>
+              </div>
+
+              <!-- Press Card 3 -->
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 32px; border-radius: var(--border-radius-md); box-shadow: 0 4px 15px var(--shadow); display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 12px;">Sustainable Retailer</span>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--primary); margin-bottom: 12px; line-height: 1.4;">"The digital tare scale logging system offers a flawless UX for bulk container reorders."</h4>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; display: flex; justify-content: space-between;">
+                  <span>Published January 2026</span>
+                  <a href="#" style="color: var(--accent); font-weight: 700; text-decoration: none;">Read Review ➔</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- ==========================================
+           VIEW: SERVICES
+           ========================================== -->
+      <div id="view-services" class="spa-view">
+        
+        <!-- Services Hero Section -->
+        <section class="services-hero hero-section section-padding">
+          <div class="container">
+            <div class="hero-content-centered">
+              <span class="hero-tag">📦 Closed Loop Logistics</span>
+              <h1>Zero-Waste Home Services</h1>
+              <p>From smart refill delivery subscriptions to corporate pantry auditing, we bring zero-waste solutions directly to you.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Detailed Services Sections -->
+        <section class="section-padding section-bg-light">
+          <div class="container">
+            <div class="section-header">
+              <h2>Our Circular Programs</h2>
+              <p>We provide multiple ways for families and organizations to adopt zero-waste refills.</p>
+            </div>
+            
+            <!-- Service 1 -->
+            <div class="services-detailed-grid">
+              <div class="services-text">
+                <span class="hero-tag">🏡 Direct Home Deliveries</span>
+                <h3>Doorstep Bin Swap Service</h3>
+                <p>We drop off dry staples, oils, liquid soaps, and fresh greens at your home in reusable storage bins. When you are done, leave empty jars and the bin outside. We swap them for clean, freshly filled ones on your next schedule.</p>
+                <button class="btn btn-primary" data-view-target="user-dashboard">Register Delivery Plan</button>
+              </div>
+              <div class="services-img">
+                <img src="g8.jpg" alt="Delivery swaps">
+              </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="services-detailed-grid alt">
+              <div class="services-text">
+                <span class="hero-tag">🏢 Corporate Pantries</span>
+                <h3>Zero-Waste Office Refilling</h3>
+                <p>Equip your team coffee room with smart bulk grain dispensers, zero-waste snack jars, and package-free dishwashing liquid stations. We handle scheduled replenishment audits and sanitation swaps.</p>
+                <button class="btn btn-primary" data-view-target="contact">Inquire for Office</button>
+              </div>
+              <div class="services-img">
+                <img src="g16.jpg" alt="Corporate setups">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Educational Workshops Section -->
+        <section class="section-padding section-bg-light">
+          <div class="container">
+            <div class="section-header">
+              <h2>Lifestyle Workshops</h2>
+              <p>Learn organic kitchen hacks, DIY soap-making, and composting techniques from green specialists.</p>
+            </div>
+            
+            <div class="workshops-container">
+              <div class="workshops-list">
+                <div class="workshop-row">
+                  <div class="workshop-info-side">
+                    <h4>DIY Organic Soap & Cleaner Making</h4>
+                    <p>Learn to blend essential oils, lye, and organic oil bases into custom biodegradable cleaners.</p>
+                  </div>
+                  <span style="font-weight: bold; color: var(--accent);">Sat, June 20 • $15</span>
+                </div>
+                <div class="workshop-row">
+                  <div class="workshop-info-side">
+                    <h4>Zero-Waste Meal Prepping & Storage</h4>
+                    <p>Cooking without waste. How to dehydrate surplus greens, utilize scraps, and preserve bulk legumes.</p>
+                  </div>
+                  <span style="font-weight: bold; color: var(--accent);">Wed, June 24 • Free</span>
+                </div>
+                <div class="workshop-row">
+                  <div class="workshop-info-side">
+                    <h4>Composting Masterclass for Apartments</h4>
+                    <p>An introduction to bokashi fermentation, worm bins, and small-scale city composting.</p>
+                  </div>
+                  <span style="font-weight: bold; color: var(--accent);">Sun, June 28 • $10</span>
+                </div>
+              </div>
+              <div class="workshop-image-banner">
+                <img src="g15.jpg" alt="Workshop banner image" style="border-radius: 0; width: 100%; height: 100%; object-fit: cover;">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- New Services Section 4: How the Swapping Loop Works -->
+        <section class="section-padding">
+          <div class="container">
+            <div class="section-header">
+              <h2>Our Three-Step Circular Flow</h2>
+              <p>Adopt zero-waste shopping in minutes. We handle the collection, washing, and sanitization loop.</p>
+            </div>
+            
+            <div class="circular-steps-grid">
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: var(--border-radius-md); box-shadow: 0 4px 15px var(--shadow); position: relative;">
+                <div style="font-size: 3rem; font-weight: 900; color: var(--accent-light); position: absolute; top: 10px; right: 20px; font-family: var(--font-heading);">01</div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 12px; margin-top: 16px;">Pick Your Dry Goods</h4>
+                <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">Browse our Home 2 catalog for organic grains, spices, liquid soaps, and fresh greens. Choose your weight requirements.</p>
+              </div>
+              
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: var(--border-radius-md); box-shadow: 0 4px 15px var(--shadow); position: relative;">
+                <div style="font-size: 3rem; font-weight: 900; color: var(--accent-light); position: absolute; top: 10px; right: 20px; font-family: var(--font-heading);">02</div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 12px; margin-top: 16px;">Electric Crate Swap</h4>
+                <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">Our drivers drop off sanitized bins at your porch and scan your empty containers, deducting tare weights instantly.</p>
+              </div>
+              
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: var(--border-radius-md); box-shadow: 0 4px 15px var(--shadow); position: relative;">
+                <div style="font-size: 3rem; font-weight: 900; color: var(--accent-light); position: absolute; top: 10px; right: 20px; font-family: var(--font-heading);">03</div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 12px; margin-top: 16px;">Sanitize & Reuse</h4>
+                <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">We clean all collected jars at 82°C using high-heat sanitizing jets. Sanitized jars return to our dry goods dispensaries.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- New Services Section 5: Subscription Plans -->
+        <section class="section-padding section-bg-light" style="border-top: 1px solid var(--border);">
+          <div class="container">
+            <div class="section-header">
+              <h2>Simple Swap Subscriptions</h2>
+              <p>No deposit fees on single jars. Pick a monthly bin plan that fits your family's shopping volume.</p>
+            </div>
+            
+            <div class="subscription-plans-grid">
+              <!-- Lite Plan -->
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: var(--border-radius-lg); text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 8px;">Single Refiller</h4>
+                  <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 20px;">$9<span style="font-size: 1rem; color: var(--text-muted); font-weight: 500;">/mo</span></div>
+                  <ul style="list-style: none; padding: 0; margin: 0 0 30px 0; text-align: left; display: flex; flex-direction: column; gap: 12px;">
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 1 Active Delivery Bin</li>
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Max 8 Jar Swaps/month</li>
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Free Tare Sticker Kit</li>
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Monthly Emission Auditing</li>
+                  </ul>
+                </div>
+                <button class="btn btn-outline" style="width: 100%;" data-view-target="user-dashboard">Start Lite Plan</button>
+              </div>
+              
+              <!-- Standard Plan (Featured) -->
+              <div style="background: var(--card-bg); border: 2px solid var(--accent); padding: 40px; border-radius: var(--border-radius-lg); text-align: center; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-shadow: 0 10px 30px rgba(45,158,76,0.1);">
+                <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background-color: var(--accent); color: white; padding: 4px 12px; font-size: 0.75rem; font-weight: 700; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Most Popular</span>
+                <div>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 8px;">Zero Waste Home</h4>
+                  <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 20px;">$19<span style="font-size: 1rem; color: var(--text-muted); font-weight: 500;">/mo</span></div>
+                  <ul style="list-style: none; padding: 0; margin: 0 0 30px 0; text-align: left; display: flex; flex-direction: column; gap: 12px;">
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 2 Active Delivery Bins</li>
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Unlimited Jar Swaps/month</li>
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Free Crate Sanitation</li>
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 1.5x Point Multiplier</li>
+                  </ul>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" data-view-target="user-dashboard">Start Home Plan</button>
+              </div>
+              
+              <!-- Family / Custom Plan -->
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: var(--border-radius-lg); text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 8px;">Zero Waste Office</h4>
+                  <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 20px;">$49<span style="font-size: 1rem; color: var(--text-muted); font-weight: 500;">/mo</span></div>
+                  <ul style="list-style: none; padding: 0; margin: 0 0 30px 0; text-align: left; display: flex; flex-direction: column; gap: 12px;">
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Custom Crate Capacity</li>
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Weekly Scheduled Route swaps</li>
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Dedicated Logistics Manager</li>
+                    <li style="display: flex; gap: 8px; font-size: 0.95rem; color: var(--text-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Custom CO₂ offset reports</li>
+                  </ul>
+                </div>
+                <button class="btn btn-outline" style="width: 100%;" data-view-target="contact">Start Office Plan</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- ==========================================
+           VIEW: CONTACT
+           ========================================== -->
+      <div id="view-contact" class="spa-view">
+        
+        <!-- Contact Hero Section -->
+        <section class="contact-hero hero-section section-padding">
+          <div class="container">
+            <div class="hero-content-centered">
+              <span class="hero-tag">📞 Reach Out</span>
+              <h1>Get In Touch</h1>
+              <p>Have a question about bin delivery routes or organic bulk sourcing? Our green team is here to assist.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact Form and Details Section -->
+        <section class="section-padding section-bg-light">
+          <div class="container">
+            <div class="section-header">
+              <h2>Contact Our Green Team</h2>
+              <p>Have questions about container compliance, supplier partnerships, or delivery bin routes? Drop us a note.</p>
+            </div>
+            
+            <div class="contact-layout">
+              <!-- Contact Form -->
+              <div class="contact-form-box">
+                <form id="contact-us-form" onsubmit="event.preventDefault(); showToast('Message sent! Our support team will reply in 1-2 hours.')">
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label for="contact-name">Full Name</label>
+                      <input type="text" id="contact-name" class="form-input" placeholder="Alex Carter" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="contact-email">Email Address</label>
+                      <input type="email" id="contact-email" class="form-input" placeholder="alex@gmail.com" required>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-topic">Message Topic</label>
+                    <select id="contact-topic" class="form-input">
+                      <option>Delivery Bin Tracking</option>
+                      <option>Tare Weight Registrations</option>
+                      <option>Bulk Sourcing Inquiry</option>
+                      <option>General Support</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-msg">Your Message</label>
+                    <textarea id="contact-msg" class="form-input" placeholder="How can we help you join the circular movement?" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+              </div>
+
+              <!-- Information Panel -->
+              <div class="contact-info-panel">
+                <div class="contact-info-card">
+                  <h4>📞 Urgent Support Hotline</h4>
+                  <p style="margin-bottom: 8px;">Need to cancel a bin pickup slot or update an address?</p>
+                  <p style="font-weight: 700; color: var(--accent); font-size: 1.15rem;">+1 (800) 555-REFILL</p>
+                  <span style="font-size: 0.8rem; background-color: var(--accent-light); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-top: 8px; display: inline-block;">
+                    ● Average response: 2 mins
+                  </span>
+                </div>
+                
+                <div class="contact-info-card">
+                  <h4>✉️ Email Contacts</h4>
+                  <p><strong>General Support:</strong> help@ecorefill.com</p>
+                  <p><strong>Supplier Partnerships:</strong> supply@ecorefill.com</p>
+                </div>
+                
+                <div class="contact-info-card">
+                  <h4>♻️ Jar Drop-off Centers</h4>
+                  <p>Returned clean jars can be dropped off at any dispensary, or left on porches for home drivers.</p>
+                </div>
+              </div>
+        </section>
+
+        <!-- New Contact Section 3: SLA Commitment -->
+        <section class="section-padding" style="border-top: 1px solid var(--border);">
+          <div class="container">
+            <div class="sla-banner-grid">
+              <div>
+                <span style="background-color: var(--accent); color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 16px;">SLA Guarantee</span>
+                <h3 style="font-family: var(--font-heading); font-size: 2.2rem; color: white; margin-bottom: 16px;">We Respond in Under 2 Hours</h3>
+                <p style="color: rgba(255,255,255,0.8); line-height: 1.6; font-size: 1.05rem; margin-bottom: 0;">Our dedicated zero-waste coordinators monitor incoming tickets live from 7:00 AM to 9:00 PM EST. If you miss your scheduled van pickup, drop us a line and we'll dispatch another EV route driver within 24 hours.</p>
+              </div>
+              <div class="sla-stats-col">
+                <div>
+                  <span style="font-size: 0.8rem; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">Average Call Wait</span>
+                  <span style="font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: #8be8a7;">1m 45s</span>
+                </div>
+                <div>
+                  <span style="font-size: 0.8rem; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">Email Response Time</span>
+                  <span style="font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: #8be8a7;">48 mins</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- New Contact Section 4: Physical Hubs Grid -->
+        <section class="section-padding section-bg-light" style="border-top: 1px solid var(--border);">
+          <div class="container">
+            <div class="section-header">
+              <h2>Refill Drop-off Locations</h2>
+              <p>Drop off clean empty jars or purchase custom labels at any of our local community scale kiosks.</p>
+            </div>
+            
+            <div class="hubs-grid">
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 32px; border-radius: var(--border-radius-md); box-shadow: 0 4px 15px var(--shadow);">
+                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 12px;">Portland Central Hub</h4>
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 16px;">1204 Hawthorne Blvd, Portland, OR</p>
+                <span style="font-size: 0.85rem; font-weight: bold; color: var(--accent); display: block;">Mon - Sat: 8:00 AM - 8:00 PM</span>
+              </div>
+              
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 32px; border-radius: var(--border-radius-md); box-shadow: 0 4px 15px var(--shadow);">
+                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 12px;">Seattle Green Station</h4>
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 16px;">440 Pine St, Seattle, WA</p>
+                <span style="font-size: 0.85rem; font-weight: bold; color: var(--accent); display: block;">Mon - Sun: 9:00 AM - 7:00 PM</span>
+              </div>
+              
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 32px; border-radius: var(--border-radius-md); box-shadow: 0 4px 15px var(--shadow);">
+                <h4 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--primary); margin-bottom: 12px;">Eugene Scale Dispensary</h4>
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 16px;">889 Willamette St, Eugene, OR</p>
+                <span style="font-size: 0.85rem; font-weight: bold; color: var(--accent); display: block;">Mon - Sat: 10:00 AM - 6:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- New Contact Section 5: Sourcing Partnerships -->
+        <section class="section-padding">
+          <div class="container split-columns-equal">
+            <div>
+              <h3 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary); margin-bottom: 20px;">Partner With Us</h3>
+              <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 24px;">Are you a local organic farmer, coffee roaster, or soap manufacturer? We help suppliers transition their bulk packaging to large reusable steel or silicone bins, reducing regional commercial waste.</p>
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: flex; gap: 12px; align-items: center;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span style="font-size: 0.95rem; color: var(--text-muted);">Shared logistics swaps at local collection centers</span>
+                </div>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span style="font-size: 0.95rem; color: var(--text-muted);">Eliminate cardboard boxing and packing peanuts</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style="background: var(--card-bg); border: 1px solid var(--border); padding: 40px; border-radius: var(--border-radius-lg); box-shadow: 0 10px 30px var(--shadow); text-align: center;">
+                <h4 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--primary); margin-bottom: 8px;">Supplier Sourcing</h4>
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 24px;">Get directly in touch with our sourcing team.</p>
+                <a href="mailto:supply@ecorefill.com" class="btn btn-primary" style="display: inline-block;">Sourcing Inquiry Email</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- ==========================================================================
+         GLOBAL FOOTER (Visible on public pages)
+         ========================================================================== -->
+    <footer class="global-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Logo & Description -->
+          <div class="footer-logo-desc">
+            <a href="#" class="logo" data-view-target="home1" style="margin-bottom: 16px; display: inline-flex;">
+              <div class="logo-icon">🌿</div>
+              <span>EcoRefill</span>
+            </a>
+            <p>Providing tech-enabled circular grocery solutions to eliminate packaging waste from your kitchen.</p>
+          </div>
+          
+          <!-- Quick Links -->
+          <div class="footer-links-col">
+            <h4>Shopping</h4>
+            <ul>
+              <li><a href="#" data-view-target="home2">Bulk Dry Grains</a></li>
+              <li><a href="#" data-view-target="home2">Liquid Cleaners</a></li>
+              <li><a href="#" data-view-target="services">Doorstep Delivery Bins</a></li>
+              <li><a href="#" data-view-target="services">Workshops Schedule</a></li>
+            </ul>
+          </div>
+          
+          <!-- Resources -->
+          <div class="footer-links-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#" data-view-target="home2">Guides & Articles</a></li>
+              <li><a href="#" data-view-target="about">Emission Audits</a></li>
+              <li><a href="#" data-view-target="contact">Support Hotline</a></li>
+              <li><a href="#" data-view-target="user-dashboard">Calculator Portal</a></li>
+            </ul>
+          </div>
+          
+          <!-- Newsletter -->
+          <div class="footer-newsletter">
+            <h4>Join Our Newsletter</h4>
+            <p>Get circular shopping discounts, zero-waste recipes, and green tips straight to your inbox.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed successfully!')">
+              <input type="email" class="newsletter-input" placeholder="name@domain.com" required>
+              <button type="submit" class="btn btn-primary">Join</button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>© 2026 EcoRefill. Built with love for a cleaner planet.</p>
+          <div style="display: flex; gap: 16px;">
+            <a href="#">Privacy Policy</a>
+            <span>•</span>
+            <a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ==========================================================================
+       VIEW: USER DASHBOARD (Loyalty Portal - No public header/footer)
+       ========================================================================== -->
+  <div id="view-user-dashboard" class="spa-view">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-header">
+          <a href="#" class="logo" data-view-target="home1">
+            <div class="logo-icon">🌿</div>
+            <span>EcoRefill</span>
+          </a>
+        </div>
+        
+        <!-- User Profile preview -->
+        <div class="sidebar-profile">
+          <div class="sidebar-profile-avatar">AM</div>
+          <div class="sidebar-profile-info">
+            <h4>Alice Mercer</h4>
+            <span>Loyalty Member</span>
+          </div>
+        </div>
+        
+        <!-- Sidebar Links -->
+        <ul class="sidebar-menu">
+          <li class="sidebar-link active">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Member Overview</span>
+          </li>
+          <li class="sidebar-link" onclick="showToast('Reorder view loaded.')">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <span>Bulk Reorder</span>
+          </li>
+          <li class="sidebar-link" onclick="showToast('Tare weight profile screen loaded.')">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+            <span>Tare Profiles</span>
+          </li>
+          <li class="sidebar-link" onclick="showToast('Active bins tracking loaded.')">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+            <span>Bin Tracker</span>
+          </li>
+        </ul>
+
+        <!-- Back to Public Site & Logout -->
+        <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn btn-outline" style="width: 100%;" data-view-target="home1">
+            ➔ Public Website
+          </button>
+          <button class="btn btn-primary" style="width: 100%;" data-view-target="home1">
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="dashboard-main">
+        <!-- Top Header Bar -->
+        <div class="dashboard-top-bar">
+          <div class="dashboard-title-area">
+            <h2>Welcome back, Alice!</h2>
+            <p>Track your zero-waste stats, modify tare containers, and schedule pick-ups.</p>
+          </div>
+          
+          <div class="dashboard-top-actions">
+            <!-- Mobile Sidebar Toggle -->
+            <button class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+              <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+            </button>
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" aria-label="Toggle Theme">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.22.6-.4.92-.54A9 9 0 0 0 12 3z"/></svg>
+            </button>
+            <!-- LTR/RTL Toggle -->
+            <button class="dir-toggle" aria-label="Toggle Direction">LTR</button>
+          </div>
+        </div>
+
+        <!-- Statistical Cards Grid -->
+        <div class="stats-grid">
+          <!-- Card 1 -->
+          <div class="stat-card">
+            <div class="stat-info">
+              <h5>Plastic Waste Saved</h5>
+              <div class="stat-number">14.5 kg</div>
+              <span class="stat-trend up">▲ 12% this month</span>
+            </div>
+            <div class="stat-icon-box">🐳</div>
+          </div>
+          <!-- Card 2 -->
+          <div class="stat-card">
+            <div class="stat-info">
+              <h5>Active Delivery Bins</h5>
+              <div class="stat-number">1 Bin</div>
+              <span class="stat-trend">At customer home</span>
+            </div>
+            <div class="stat-icon-box">📦</div>
+          </div>
+          <!-- Card 3 -->
+          <div class="stat-card">
+            <div class="stat-info">
+              <h5>Tare Profiles</h5>
+              <div class="stat-number">2 Containers</div>
+              <span class="stat-trend up">▲ Add new below</span>
+            </div>
+            <div class="stat-icon-box">⚖️</div>
+          </div>
+          <!-- Card 4 -->
+          <div class="stat-card">
+            <div class="stat-info">
+              <h5>Loyalty Points</h5>
+              <div class="stat-number">145 Pts</div>
+              <span class="stat-trend up">$14.50 reward value</span>
+            </div>
+            <div class="stat-icon-box">⭐</div>
+          </div>
+        </div>
+
+        <!-- Chart Layout Grid -->
+        <div class="charts-grid">
+          <!-- Main savings trend line chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4>Monthly Plastic Savings Trend</h4>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Last 6 Months</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="userSavingsLineChart"></canvas>
+            </div>
+          </div>
+          
+          <!-- Category purchases distribution pie chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4>Refill Purchases by Category</h4>
+            </div>
+            <div class="chart-body">
+              <canvas id="userPurchasesPieChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widgets Layout Grid -->
+        <div class="dashboard-widgets-grid">
+          
+          <!-- Widget 1: Tare weight profiles manager -->
+          <div class="widget-card">
+            <div class="widget-header">
+              <h4>Tare-Weight Profile Manager</h4>
+              <input type="text" id="tare-search" placeholder="Search containers..." style="border: 1px solid var(--border); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; max-width: 150px;">
+            </div>
+            
+            <div class="tare-profiles-container">
+              <!-- Scrollable list of profiles -->
+              <div id="tare-profiles-list" class="tare-profiles-list"></div>
+              
+              <!-- Form to register a container -->
+              <h5 style="margin-bottom:12px; margin-top:20px; color:var(--primary);">Register New Container</h5>
+              <form id="add-tare-form" style="display:flex; flex-direction:column; gap: 12px;">
+                <div class="form-grid-row-equal">
+                  <input type="text" id="container-name" placeholder="Container name (e.g. Amber Mason)" style="padding:8px 12px; border:1px solid var(--border); border-radius: 6px;" required>
+                  <input type="number" id="container-weight" placeholder="Weight (grams)" style="padding:8px 12px; border:1px solid var(--border); border-radius: 6px;" required>
+                </div>
+                <div class="form-grid-row-split">
+                  <select id="container-material" style="padding:8px 12px; border:1px solid var(--border); border-radius: 6px; background:var(--card-bg);">
+                    <option>Glass</option>
+                    <option>Fabric</option>
+                    <option>Metal</option>
+                    <option>Silicone</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary" style="padding: 8px 12px;">Save Profile</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Widget 2: Bin Tracker Flow & Bulk Quick Reorder -->
+          <div class="widget-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="widget-header">
+                <h4>Delivery Bin Tracker</h4>
+                <span style="font-size:0.8rem; background: var(--accent-light); color:var(--accent); padding:2px 6px; border-radius:4px; font-weight:bold;">ID: #BIN-420</span>
+              </div>
+              
+              <div class="bin-tracker-flow">
+                <div class="bin-flow-step">
+                  <div class="bin-flow-dot">1</div>
+                  <div class="bin-flow-label">Packed</div>
+                </div>
+                <div class="bin-flow-step">
+                  <div class="bin-flow-dot">2</div>
+                  <div class="bin-flow-label">Shipped</div>
+                </div>
+                <div class="bin-flow-step active">
+                  <div class="bin-flow-dot">3</div>
+                  <div class="bin-flow-label">At Home</div>
+                </div>
+                <div class="bin-flow-step">
+                  <div class="bin-flow-dot">4</div>
+                  <div class="bin-flow-label">Pickup Slotted</div>
+                </div>
+              </div>
+              
+              <div style="margin-top: 24px; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.85rem; color:var(--text-muted);">Crate Deposit: <strong>$10.00</strong> (Refunded on pickup)</span>
+                <button id="schedule-bin-pickup-btn" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;">Schedule Empty Pickup</button>
+              </div>
+            </div>
+
+            <!-- Quick reorder dry goods section -->
+            <div style="margin-top: 32px; border-top: 1px solid var(--border); padding-top: 24px;">
+              <h4 style="margin-bottom:16px;">Quick Reorder Bulk Dry Staples</h4>
+              <div class="bulk-reorder-list">
+                <!-- Row 1 -->
+                <div class="bulk-reorder-item">
+                  <span class="bulk-item-name">Organic Oats</span>
+                  <input type="range" class="calc-slider" min="0" max="10" step="0.5" value="2" data-price="1.49">
+                  <div style="display:flex; flex-direction:column; align-items:flex-end;">
+                    <span class="calc-value-badge" style="margin-bottom:4px;">2 kg</span>
+                    <span class="bulk-price-calc" style="font-size:0.8rem;">$2.98</span>
+                  </div>
+                </div>
+                <!-- Row 2 -->
+                <div class="bulk-reorder-item">
+                  <span class="bulk-item-name">Red Lentils</span>
+                  <input type="range" class="calc-slider" min="0" max="5" step="0.5" value="1.5" data-price="2.99">
+                  <div style="display:flex; flex-direction:column; align-items:flex-end;">
+                    <span class="calc-value-badge" style="margin-bottom:4px;">1.5 kg</span>
+                    <span class="bulk-price-calc" style="font-size:0.8rem;">$4.49</span>
+                  </div>
+                </div>
+                <!-- Action button -->
+                <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="orderBulkRefill('Organic Oats and Red Lentils')">Add Selected Refills to Bin Delivery</button>
+              </div>
+            </div>
+
+          </div>
+          
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       VIEW: ADMIN DASHBOARD (Management Panel - No public header/footer)
+       ========================================================================== -->
+  <div id="view-admin-dashboard" class="spa-view">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-header">
+          <a href="#" class="logo" data-view-target="home1">
+            <div class="logo-icon">🌿</div>
+            <span>EcoRefill</span>
+          </a>
+        </div>
+        
+        <!-- Admin Profile preview -->
+        <div class="sidebar-profile">
+          <div class="sidebar-profile-avatar" style="background-color: var(--primary);">AD</div>
+          <div class="sidebar-profile-info">
+            <h4>Admin Operator</h4>
+            <span>Logistics & Scale Audit</span>
+          </div>
+        </div>
+        
+        <!-- Sidebar Links -->
+        <ul class="sidebar-menu">
+          <li class="sidebar-link active">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Admin Overview</span>
+          </li>
+          <li class="sidebar-link" onclick="showToast('Audit Weigh-in station logs loaded.')">
+            <svg viewBox="0 0 24 24"><path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+            <span>Scale Kiosk logs</span>
+          </li>
+          <li class="sidebar-link" onclick="showToast('Container sanitation queue loaded.')">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <span>Sanitation Queue</span>
+          </li>
+        </ul>
+
+        <!-- Back to Public Site & Logout -->
+        <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 8px;">
+          <button class="btn btn-outline" style="width: 100%;" data-view-target="home1">
+            ➔ Public Website
+          </button>
+          <button class="btn btn-primary" style="width: 100%;" data-view-target="home1">
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="dashboard-main">
+        <!-- Top Header Bar -->
+        <div class="dashboard-top-bar">
+          <div class="dashboard-title-area">
+            <h2>Operations Management</h2>
+            <p>Log grocery weights, record bin drop-offs, and monitor community plastic offsets.</p>
+          </div>
+          
+          <div class="dashboard-top-actions">
+            <!-- Mobile Sidebar Toggle -->
+            <button class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+              <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+            </button>
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" aria-label="Toggle Theme">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.22.6-.4.92-.54A9 9 0 0 0 12 3z"/></svg>
+            </button>
+            <!-- LTR/RTL Toggle -->
+            <button class="dir-toggle" aria-label="Toggle Direction">LTR</button>
+          </div>
+        </div>
+
+        <!-- Statistical Cards Grid -->
+        <div class="stats-grid">
+          <!-- Card 1 -->
+          <div class="stat-card">
+            <div class="stat-info">
+              <h5>Total Store Sales</h5>
+              <div class="stat-number">$12,450.75</div>
+              <span class="stat-trend up">▲ 8% today</span>
+            </div>
+            <div class="stat-icon-box">💰</div>
+          </div>
+          <!-- Card 2 -->
+          <div class="stat-card">
+            <div class="stat-info">
+              <h5>Active Loyalty Members</h5>
+              <div class="stat-number">1,420</div>
+              <span class="stat-trend up">▲ 45 new this week</span>
+            </div>
+            <div class="stat-icon-box">👥</div>
+          </div>
+          <!-- Card 3 -->
+          <div class="stat-card">
+            <div class="stat-info">
+              <h5>Community Savings</h5>
+              <div id="admin-stat-plastic" class="stat-number">4.80 Tons</div>
+              <span class="stat-trend up">▲ 0.45 tons this month</span>
+            </div>
+            <div class="stat-icon-box">🐳</div>
+          </div>
+          <!-- Card 4 -->
+          <div class="stat-card">
+            <div class="stat-info">
+              <h5>Active Delivery Bins</h5>
+              <div id="admin-stat-bins" class="stat-number">340 Bins</div>
+              <span class="stat-trend down">▼ 8 returned today</span>
+            </div>
+            <div class="stat-icon-box">📦</div>
+          </div>
+        </div>
+
+        <!-- Chart Layout Grid -->
+        <div class="charts-grid">
+          <!-- Admin Daily Sales Line Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4>Daily Refill Sales Volume (kg)</h4>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Current Week</span>
+            </div>
+            <div class="chart-body">
+              <canvas id="adminSalesLineChart"></canvas>
+            </div>
+          </div>
+          
+          <!-- Top 5 Bulk Items sold Pie Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4>Top 5 Bulk Refill Products</h4>
+            </div>
+            <div class="chart-body">
+              <canvas id="adminProductsPieChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widgets Layout Grid -->
+        <div class="dashboard-widgets-grid">
+          
+          <!-- Widget 1: Auditing Member Weights at store scale -->
+          <div class="widget-card">
+            <div class="widget-header">
+              <h4>Manual Member Waste Auditor</h4>
+            </div>
+            
+            <form id="admin-audit-form" style="display:flex; flex-direction:column; gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="audit-member-id">Member Loyalty ID</label>
+                <input type="text" id="audit-member-id" class="form-input" placeholder="e.g. M-8002" required>
+              </div>
+              
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="audit-weight">Grocery Fill Weight (kg)</label>
+                <input type="number" step="0.05" id="audit-weight" class="form-input" placeholder="e.g. 3.45" required>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">
+                Record Weight Audit & Allocate Loyalty Points
+              </button>
+            </form>
+          </div>
+
+          <!-- Widget 2: Reusable Bin Return Station scanner -->
+          <div class="widget-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="widget-header">
+                <h4>Bin Scan & Return Center</h4>
+              </div>
+              <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:20px;">
+                Use this dashboard tool to check returned logistics crates, credit member deposits, and forward sanitization tags to washing machines.
+              </p>
+              
+              <div style="background-color: var(--primary-light); padding:16px; border-radius:8px; margin-bottom:24px; border:1px dashed var(--accent);">
+                <span style="font-size:0.85rem; font-weight:bold; color:var(--accent); display:block; margin-bottom:4px;">PENDING PICKUP RETURN LOGS</span>
+                <span style="font-size:0.8rem; color:var(--text-muted);">1 active returned bin awaiting scanning check-in. ID: #BIN-420.</span>
+              </div>
+            </div>
+            
+            <button class="btn btn-outline" style="width:100%;" onclick="simulateBinScan()">
+              📷 Simulate Scanning Return Barcode (#BIN-420)
+            </button>
+          </div>
+          
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- Script Logic File -->
+  <script src="app.js"></script>
+
+</body>
+</html>

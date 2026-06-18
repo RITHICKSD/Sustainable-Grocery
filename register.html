@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - EcoRefill Zero-Waste Platform</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <!-- Top Right Toggles -->
+  <div class="auth-toggles">
+    <button class="theme-toggle" aria-label="Toggle Theme">
+      <svg viewBox="0 0 24 24" width="18" height="18">
+        <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.5c.3-.22.6-.4.92-.54A9 9 0 0 0 12 3z"/>
+      </svg>
+    </button>
+    <button class="dir-toggle" aria-label="Toggle Direction">LTR</button>
+  </div>
+
+  <div class="auth-container">
+    <div class="auth-box">
+      <!-- Logo -->
+      <a href="index.html" class="auth-logo">
+        <div class="logo-icon">🌿</div>
+        <span>EcoRefill</span>
+      </a>
+
+      <!-- Header -->
+      <div class="auth-header">
+        <h3>Member Registration</h3>
+        <p>Join the zero-waste community and start saving packaging waste.</p>
+      </div>
+
+      <!-- Form -->
+      <form id="register-page-form">
+        <div class="form-group">
+          <label for="register-page-name">Full Name</label>
+          <input type="text" id="register-page-name" class="form-input" placeholder="Alice Mercer" required>
+        </div>
+        <div class="form-group">
+          <label for="register-page-email">Email Address</label>
+          <input type="email" id="register-page-email" class="form-input" placeholder="alice@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="register-page-pass">Password</label>
+          <input type="password" id="register-page-pass" class="form-input" placeholder="••••••••" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label for="register-page-confirm">Confirm Password</label>
+          <input type="password" id="register-page-confirm" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+      </form>
+
+      <!-- Social Login Separator -->
+      <div class="auth-separator">
+        <span>Or continue with</span>
+      </div>
+
+      <!-- Social Logins -->
+      <div class="social-login-group">
+        <button class="btn btn-social btn-google" type="button" onclick="showToast('Google sign-up simulated.')">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path fill="#EA4335" d="M12 5.04c1.67 0 3.2.58 4.38 1.69l3.27-3.27C17.67 1.63 15 1 12 1 7.35 1 3.4 3.65 1.5 7.5l3.84 2.98C6.25 7.54 8.89 5.04 12 5.04z"/>
+            <path fill="#4285F4" d="M23.49 12.27c0-.81-.07-1.59-.2-2.34H12v4.44h6.44c-.28 1.44-1.11 2.66-2.34 3.48v2.9h3.77c2.2-2.03 3.62-5.02 3.62-8.48z"/>
+            <path fill="#FBBC05" d="M5.34 14.52a6.97 6.97 0 0 1 0-4.04L1.5 7.5a11.96 11.96 0 0 0 0 9.01l3.84-2.99z"/>
+            <path fill="#34A853" d="M12 23c3.24 0 5.97-1.07 7.96-2.91l-3.77-2.9c-1.05.7-2.4 1.12-4.19 1.12-3.11 0-5.75-2.5-6.69-5.44L1.47 15.8C3.37 19.65 7.3 23 12 23z"/>
+          </svg>
+          Google
+        </button>
+        <button class="btn btn-social btn-facebook" type="button" onclick="showToast('Facebook sign-up simulated.')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Facebook
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Page script logic -->
+  <script>
+    // Toast Helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span>${message}</span>
+      `;
+      
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transform = 'translateX(120%)';
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Theme and Direction State Management
+    const themeToggle = document.querySelector('.theme-toggle');
+    const dirToggle = document.querySelector('.dir-toggle');
+
+    let isDarkMode = localStorage.getItem('theme-dark') === 'true';
+    let isRtl = localStorage.getItem('direction-rtl') === 'true';
+
+    function applyThemeAndDir() {
+      document.body.classList.toggle('dark-mode', isDarkMode);
+      document.body.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+      if (dirToggle) {
+        dirToggle.textContent = isRtl ? 'RTL' : 'LTR';
+      }
+    }
+    
+    // Initial Application
+    applyThemeAndDir();
+
+    // Event Listeners
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        isDarkMode = !isDarkMode;
+        localStorage.setItem('theme-dark', isDarkMode);
+        applyThemeAndDir();
+        showToast(isDarkMode ? 'Dark mode enabled' : 'Light mode enabled', 'info');
+      });
+    }
+
+    if (dirToggle) {
+      dirToggle.addEventListener('click', () => {
+        isRtl = !isRtl;
+        localStorage.setItem('direction-rtl', isRtl);
+        applyThemeAndDir();
+        showToast(isRtl ? 'RTL direction enabled' : 'LTR direction enabled', 'info');
+      });
+    }
+
+    // Register Form Submission
+    const registerForm = document.getElementById('register-page-form');
+    if (registerForm) {
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('register-page-name').value;
+        const pass = document.getElementById('register-page-pass').value;
+        const confirmPass = document.getElementById('register-page-confirm').value;
+
+        if (pass !== confirmPass) {
+          showToast('Passwords do not match!', 'danger');
+          return;
+        }
+
+        showToast(`Account created for ${name}! Please sign in.`);
+        
+        // Redirect to login page after a delay
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1200);
+      });
+    }
+  </script>
+</body>
+</html>
